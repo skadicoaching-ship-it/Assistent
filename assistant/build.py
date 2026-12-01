@@ -131,10 +131,28 @@ def campaign_pins_for(day: str) -> list[tuple[str, int, dict]]:
     found = []
     for f in sorted(KAMPAGNEN.glob("*/plan.json")):
         camp = json.loads(f.read_text(encoding="utf-8"))
-        for i, p in enumerate(camp["pins"], 1):
+        for i, p in enumerate(camp.get("pins", []), 1):
             if p.get("date") == day:
                 found.append((f.parent.name, i, p))
     return found
+
+
+def campaign_videos_for(day: str) -> list[tuple[str, dict]]:
+    """Alle Kampagnen-Videos (mit fertiger Datei), die an diesem Tag erscheinen sollen."""
+    found = []
+    for f in sorted(KAMPAGNEN.glob("*/plan.json")):
+        camp = json.loads(f.read_text(encoding="utf-8"))
+        for v in camp.get("videos", []):
+            if v.get("date") == day and (f.parent / "videos" / f"{v['id']}.mp4").exists():
+                found.append((f.parent.name, v))
+    return found
+
+
+def _render_video_job(args):
+    spec, target = args
+    if not Path(target).exists():
+        render_video(spec, Path(target))
+    return target
 
 
 def build_campaign(name: str) -> Path:
@@ -143,7 +161,7 @@ def build_campaign(name: str) -> Path:
     pcfg = config()["pinterest"]
     media_base = (pcfg.get("media_base_url") or "").rstrip("/")
     rows, md = [], [f"# Kampagne: {camp.get('title', name)}", "", camp.get("intro", ""), ""]
-    for i, pin in enumerate(camp["pins"], 1):
+    for i, pin in enumerate(camp.get("pins", []), 1):
         pin.setdefault("id", f"{name}-{i}")
         pin.setdefault("time", camp.get("time", "20:15"))
         pin.setdefault("board", pcfg["boards"].get(pin.get("pillar"), ""))
@@ -156,10 +174,22 @@ def build_campaign(name: str) -> Path:
                f"**Titel:** {pin['title']}", "", f"**Beschreibung:**\n\n{pin_description(pin)}", "",
                f"**Board:** {pin['board']}  ", f"**Alt-Text:** {pin.get('alt_text', '')}  ",
                f"**Link:** {pin.get('link_hint', '')}", ""]
-    with open(folder / "pinterest_bulk.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(CSV_HEADER)
-        w.writerows(rows)
+    videos = camp.get("videos", [])
+    if videos:
+        from concurrent.futures import ProcessPoolExecutor
+        jobs = [(v, str(folder / "videos" / f"{v['id']}.mp4")) for v in videos]
+        with ProcessPoolExecutor(max_workers=4) as ex:
+            list(ex.map(_render_video_job, jobs))
+        for v in videos:
+            md += [f"## Video {v['date']} · {v['id']} ({v.get('format')})", f"Datei: `videos/{v['id']}.mp4`", "",
+                   f"**Hook:** {v['hook']}", "",
+                   f"**Caption (Insta & TikTok):**\n\n{v['caption']}\n\n{' '.join(v.get('hashtags', []))}", "",
+                   f"**Sound:** {v.get('sound_tip', '')}", "", f"**Erster Kommentar (anpinnen):** {v.get('pinned_comment', '')}", ""]
+    if rows:
+        with open(folder / "pinterest_bulk.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(CSV_HEADER)
+            w.writerows(rows)
     (folder / "UEBERSICHT.md").write_text("\n".join(md + ["---", f"_{config()['compliance']['disclaimer']}_", ""]),
                                           encoding="utf-8")
     return folder

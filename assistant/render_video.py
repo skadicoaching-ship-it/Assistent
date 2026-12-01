@@ -158,6 +158,33 @@ class Builder:
             _text_block(img, message, "sans", "Regular", W - 190, 560, 50, 990, self.th["text"], a, 1.4, 32)
         self.add(dur, fn)
 
+    def journal_card(self, kicker, title, sub, dur=4.2):
+        """Abschlusskarte für ein Produkt (z. B. Journal): Motiv, Titel, Inhalt, Link in Bio."""
+        def fn(img, t, T):
+            a = ease(t / 0.5)
+            th = self.th
+            draw_motif(img, self.motif or "sun", W / 2, 520, 360, th["accent"], th["bg"][0])
+            d = ImageDraw.Draw(img)
+            f = font("sans", 36, "SemiBold")
+            k = kicker.upper()
+            d.text(((W - f.getlength(k)) / 2, 760), k, font=f, fill=th["accent"])
+            y = _text_block(img, title, "serif", "Bold", W - 160, 330, 120, 820, th["text"], a, 1.02)
+            ornament(d, W // 2, y + 40, 380, th["accent"])
+            y = _text_block(img, sub, "sans", "Regular", W - 200, 200, 46, y + 85, th["text"], ease((t - 0.3) / 0.5), 1.35)
+            b = ease((t - 0.6) / 0.5)
+            if b > 0:
+                fb = font("sans", 40, "Bold")
+                s = "LINK IN BIO"
+                bw = fb.getlength(s) + 110
+                layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+                ld = ImageDraw.Draw(layer)
+                r, g, bb = hex_rgb(th["accent"])
+                ld.rounded_rectangle(((W - bw) / 2, y + 50, (W + bw) / 2, y + 140), 45, fill=(r, g, bb, int(255 * b)))
+                br, bg_, bb2 = hex_rgb(th["bg"][0])
+                ld.text(((W - fb.getlength(s)) / 2, y + 72), s, font=fb, fill=(br, bg_, bb2, int(255 * b)))
+                img.alpha_composite(layer)
+        self.add(dur, fn)
+
     def cta(self, text, dur=3.2):
         def fn(img, t, T):
             a = ease(t / 0.5)
@@ -208,5 +235,9 @@ def render_video(spec: dict, out: Path) -> Path:
     else:
         for i, s in enumerate(spec["slides"], 1):
             b.slide(s["title"], s["text"], step=i if fmt == "ritual_steps" else None)
-    b.cta(spec.get("cta", "Mehr findest du in meinem Blog"))
+    if spec.get("journal"):
+        j = spec["journal"]
+        b.journal_card(j.get("kicker", "Mein Journal"), j["title"], j.get("sub", ""))
+    else:
+        b.cta(spec.get("cta", "Mehr findest du in meinem Blog"))
     return b.render(out)

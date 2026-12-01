@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image
 
-from .build import CONTENT, KAMPAGNEN, campaign_pins_for, load_plan, pin_description
+from .build import CONTENT, KAMPAGNEN, campaign_pins_for, campaign_videos_for, load_plan, pin_description
 from .design import ROOT, config
 
 WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
@@ -39,7 +39,8 @@ def collect(days: int) -> list[dict]:
         d = today + timedelta(days=k)
         folder = CONTENT / d.isoformat()
         camp = campaign_pins(d.isoformat())
-        if not (folder / "plan.json").exists() and not camp:
+        camp_videos = campaign_videos(d.isoformat())
+        if not (folder / "plan.json").exists() and not camp and not camp_videos:
             continue
         plan = load_plan(d.isoformat()) if (folder / "plan.json").exists() else {"pins": [], "videos": []}
         pins = []
@@ -67,6 +68,7 @@ def collect(days: int) -> list[dict]:
                     "sound": v.get("sound_tip", ""), "comment": v.get("pinned_comment", ""),
                     "file": f"{v['id']}.mp4", "mp4": base64.b64encode(f.read_bytes()).decode(),
                 })
+        videos += camp_videos
         label = "Heute" if k == 0 else "Morgen" if k == 1 else f"{WD[d.weekday()]} {d.day:02d}.{d.month:02d}."
         out.append({"date": d.isoformat(), "label": label,
                     "long": f"{WD[d.weekday()]}, {d.day:02d}.{d.month:02d}.{d.year}",
@@ -87,6 +89,17 @@ def campaign_pins(day: str) -> list[dict]:
                 "file": f"{name}-{i:02d}-{day}.jpg", "img": _jpeg_b64(img),
             })
     return out
+
+
+def video_entry(v: dict, path) -> dict:
+    return {"id": v["id"], "format": v.get("format", ""), "hook": v.get("hook", ""),
+            "caption": f"{v['caption']}\n\n{' '.join(v.get('hashtags', []))}",
+            "sound": v.get("sound_tip", ""), "comment": v.get("pinned_comment", ""),
+            "file": f"{v['id']}.mp4", "mp4": base64.b64encode(path.read_bytes()).decode()}
+
+
+def campaign_videos(day: str) -> list[dict]:
+    return [video_entry(v, KAMPAGNEN / name / "videos" / f"{v['id']}.mp4") for name, v in campaign_videos_for(day)]
 
 
 TEMPLATE = (ROOT / "assistant" / "dashboard_template.html")
