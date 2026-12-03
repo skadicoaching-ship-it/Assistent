@@ -122,5 +122,20 @@ Bist du bereit für die erste Raunacht? 🌲 Zünde heute ein Licht für deine A
 
 **Erster Kommentar (anpinnen):** Noch nicht vorbereitet? Mein Journal kannst du heute noch ausdrucken – für alle 13 Nächte. Link in der Bio ✨
 
+## Video 2026-12-03 · raunaechte-09-wieso-13-wuensche (card_meaning)
+Datei: `videos/raunaechte-09-wieso-13-wuensche.mp4`
+
+**Hook:** Wieso wirkt das 13-Wünsche-Ritual so stark?
+
+**Caption (Insta & TikTok):**
+
+Wusstest du, warum es genau 13 Wünsche sind? 🔥 Schreib in die Kommentare, ob du das Ritual dieses Jahr machst – und speichere das Video für deine Vorbereitung.
+
+#13wünsche #raunächte #rauhnächte #wünscheritual #ritual #zwischendenjahren #journaling
+
+**Sound:** Ruhiger, nachdenklicher Trend-Sound (Piano oder Ambient), Lautstärke ca. 10–15 %
+
+**Erster Kommentar (anpinnen):** Wie du deine 13 Wünsche formulierst – mit Entwurfsseite und Wunschkärtchen zum Ausschneiden – steht in meinem Journal. Link in der Bio ✨
+
 ---
 _Kartenlegen dient der Selbstreflexion und Unterhaltung und ersetzt keine ärztliche, psychologische oder rechtliche Beratung._

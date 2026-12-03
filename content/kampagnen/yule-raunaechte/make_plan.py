@@ -355,6 +355,20 @@ for i, p in enumerate(pins):
     p.setdefault("alt_text", f"Pin im Stil des Begleitbuchs mit Titel „{p['headline']}“" + (" und Info-Liste zum Speichern" if p.get("items") else ""))
     p["link"] = ""
 
+pins.append(dict(art="Info", theme="tanne", motif="candle", label="13 Wünsche · Wieso?", save=True,
+  date="2026-12-03", pillar="ritual", link="",
+  headline="Wieso das 13-Wünsche-Ritual so kraftvoll ist",
+  items=["Wieso 13?|12 Raunächte + die 13. Nacht der Vollendung",
+         "Abgeben entlastet|Du musst nicht alles allein schaffen",
+         "Einer bleibt bei dir|Dein klarer Fokus fürs neue Jahr",
+         "Ein Ziel statt 20 Vorsätze|die im Februar vergessen sind"],
+  cta="Jetzt merken", board=B_RIT,
+  title="13 Wünsche Ritual: Wieso es so kraftvoll ist – Bedeutung & Hintergrund",
+  description="Wieso gerade 13 Wünsche? Zwölf Raunächte stehen für zwölf Monate, die 13. Nacht für die Vollendung. Zwölf Wünsche gibst du ab und darfst vertrauen, einen behältst du als klaren Fokus fürs neue Jahr – statt zwanzig Vorsätzen, die im Februar vergessen sind. Ehrlich gesagt ist es kein uralter Brauch, sondern eine moderne Praxis mit alten Raunacht-Motiven. Alles dazu in meinem Begleitbuch.",
+  keywords=["13 wünsche ritual bedeutung", "13 wünsche raunächte", "rauhnächte wünsche", "wünsche ritual"],
+  alt_text="Tannengrüne Grafik mit Kerze und Info-Liste: Wieso das 13-Wünsche-Ritual so kraftvoll ist",
+  link_type="pdf", link_hint=PDF))
+
 plan = {"title": "Yule & die Raunächte – 30 Pins bis zur 1. Raunacht",
         "intro": "30 Pins passend zum PDF „Yule & die Raunächte“, je einer pro Tag vom 25.11. bis 24.12., um 20:15 Uhr. "
                  "Info-Pins (mit Merken-Lesezeichen) laden zum Speichern ein; die Links trägst du selbst ein.",

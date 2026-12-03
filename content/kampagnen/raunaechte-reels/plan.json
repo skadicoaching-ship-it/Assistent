@@ -393,6 +393,61 @@
     "title": "Yule & die Raunächte",
     "sub": "13 Nächte · 13 Wünsche · Rituale & Wissen – zum Ausdrucken"
    }
+  },
+  {
+   "date": "2026-12-03",
+   "id": "raunaechte-09-wieso-13-wuensche",
+   "format": "card_meaning",
+   "theme": "tanne",
+   "motif": "candle",
+   "slide_motifs": [
+    "moon",
+    "sun",
+    "candle",
+    "owl",
+    "sun"
+   ],
+   "hook": "Wieso wirkt das 13-Wünsche-Ritual so stark?",
+   "slides": [
+    {
+     "title": "Ehrlich gesagt: kein uralter Brauch",
+     "text": "Es ist eine moderne Praxis, die alte Raunacht-Motive aufgreift: das Feuer, die zwölf Nächte, das Orakel, die Schwelle zum neuen Jahr."
+    },
+    {
+     "title": "Wieso 13?",
+     "text": "Zwölf Raunächte für zwölf Monate – und die 13. Nacht der Vollendung vom 5. auf den 6. Januar."
+    },
+    {
+     "title": "Abgeben entlastet",
+     "text": "Zwölf Wünsche übergibst du dem Feuer. Du musst nicht alles allein schaffen – du darfst vertrauen."
+    },
+    {
+     "title": "Einer bleibt bei dir",
+     "text": "Der letzte Wunsch wird dir wie ein Orakel zugeteilt. Um ihn kümmerst du dich selbst – dein klares Ziel fürs Jahr."
+    },
+    {
+     "title": "Ein Fokus statt 20 Vorsätze",
+     "text": "Die meisten Vorsätze sind im Februar vergessen. Und schon das Aufschreiben zeigt dir, was dir wirklich wichtig ist."
+    }
+   ],
+   "caption": "Wusstest du, warum es genau 13 Wünsche sind? 🔥 Schreib in die Kommentare, ob du das Ritual dieses Jahr machst – und speichere das Video für deine Vorbereitung.",
+   "hashtags": [
+    "#13wünsche",
+    "#raunächte",
+    "#rauhnächte",
+    "#wünscheritual",
+    "#ritual",
+    "#zwischendenjahren",
+    "#journaling"
+   ],
+   "sound_tip": "Ruhiger, nachdenklicher Trend-Sound (Piano oder Ambient), Lautstärke ca. 10–15 %",
+   "pinned_comment": "Wie du deine 13 Wünsche formulierst – mit Entwurfsseite und Wunschkärtchen zum Ausschneiden – steht in meinem Journal. Link in der Bio ✨",
+   "cta": "Mein Journal „Yule & die Raunächte“ findest du über den Link in der Bio",
+   "journal": {
+    "kicker": "Dein Journal für die Raunächte",
+    "title": "Yule & die Raunächte",
+    "sub": "13 Nächte · 13 Wünsche · Rituale & Wissen – zum Ausdrucken"
+   }
   }
  ]
 }

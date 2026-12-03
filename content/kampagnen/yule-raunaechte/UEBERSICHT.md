@@ -394,5 +394,18 @@ Heute Nacht, vom 24. auf den 25. Dezember, beginnt die erste Raunacht. Mit „Yu
 **Alt-Text:** Tannengrüne Grafik mit brennender Kerze, Text: Heute Nacht beginnt die 1. Raunacht  
 **Link:** PDF „Yule & die Raunächte“
 
+## 31. 2026-12-03 · 20:15 Uhr · Info
+![Pin 31](pins/31-2026-12-03.png)
+
+**Titel:** 13 Wünsche Ritual: Wieso es so kraftvoll ist – Bedeutung & Hintergrund
+
+**Beschreibung:**
+
+Wieso gerade 13 Wünsche? Zwölf Raunächte stehen für zwölf Monate, die 13. Nacht für die Vollendung. Zwölf Wünsche gibst du ab und darfst vertrauen, einen behältst du als klaren Fokus fürs neue Jahr – statt zwanzig Vorsätzen, die im Februar vergessen sind. Ehrlich gesagt ist es kein uralter Brauch, sondern eine moderne Praxis mit alten Raunacht-Motiven. Alles dazu in meinem Begleitbuch.
+
+**Board:** Rituale & Mondmagie  
+**Alt-Text:** Tannengrüne Grafik mit Kerze und Info-Liste: Wieso das 13-Wünsche-Ritual so kraftvoll ist  
+**Link:** PDF „Yule & die Raunächte“
+
 ---
 _Kartenlegen dient der Selbstreflexion und Unterhaltung und ersetzt keine ärztliche, psychologische oder rechtliche Beratung._
