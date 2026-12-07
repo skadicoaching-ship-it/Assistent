@@ -166,7 +166,11 @@ def build_campaign(name: str) -> Path:
         pin.setdefault("time", camp.get("time", "20:15"))
         pin.setdefault("board", pcfg["boards"].get(pin.get("pillar"), ""))
         fname = f"{i:02d}-{pin['date']}.png"
-        render_pin(pin, folder / "pins" / fname)
+        if camp.get("renderer") == "spruch":
+            from .render_spruch import render_spruch
+            render_spruch(pin, folder / "pins" / fname)
+        else:
+            render_pin(pin, folder / "pins" / fname)
         rows.append([pin["title"][:100], f"{media_base}/content/kampagnen/{name}/pins/{fname}" if media_base else "",
                      pin["board"], "", pin_description(pin), pin.get("link", ""), publish_utc(pin["date"], pin["time"]),
                      ", ".join(pin.get("keywords", []))])
