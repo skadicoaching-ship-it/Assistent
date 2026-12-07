@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import zlib
 import html
 import io
 import json
@@ -82,7 +83,8 @@ def campaign_pins(day: str) -> list[dict]:
         img = KAMPAGNEN / name / "pins" / f"{i:02d}-{day}.png"
         if img.exists():
             out.append({
-                "n": 100 + i, "time": p.get("time", "20:15"), "board": p.get("board", ""),
+                "n": 1000 + (zlib.crc32(name.encode()) % 900) * 100 + i,
+                "time": p.get("time", "20:15"), "board": p.get("board", ""),
                 "label": f"Kampagne · {p.get('label', '')}", "focus": True,
                 "title": p["title"], "description": pin_description(p), "alt": p.get("alt_text", ""),
                 "hint": p.get("link_hint", ""), "linkType": p.get("link_type", "pdf"),
