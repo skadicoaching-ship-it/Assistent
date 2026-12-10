@@ -169,6 +169,9 @@ def build_campaign(name: str) -> Path:
         if camp.get("renderer") == "spruch":
             from .render_spruch import render_spruch
             render_spruch(pin, folder / "pins" / fname)
+        elif camp.get("renderer") == "cover":
+            from .render_cover import render_cover
+            render_cover(pin, folder / "pins" / fname)
         else:
             render_pin(pin, folder / "pins" / fname)
         rows.append([pin["title"][:100], f"{media_base}/content/kampagnen/{name}/pins/{fname}" if media_base else "",
