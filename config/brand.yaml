@@ -60,6 +60,21 @@ zielgruppe:
       "Morgenritual", "Energie reinigen", "Journaling Prompts".
     kauft: Ritual-PDFs, Kerzen, Räucherwerk, Journals (Amazon)
 
+# Die 3 Content-Säulen für TikTok/Instagram (siehe strategie/tiktok-strategie.md)
+saeulen:
+  - id: sternenzeit
+    name: "Sternenzeit"
+    anteil: 40
+    ziel: "Reichweite – Astrologie, Mond, Jahreskreis, Sternzeichen-Serien, Pick a Card"
+  - id: herz
+    name: "Herz & Loslassen"
+    anteil: 35
+    ziel: "Speichern & Teilen – Liebe, Trennung, Selbstwert, Sprüche, Loslass-Rituale (keine Rückhol-Versprechen)"
+  - id: kartentisch
+    name: "Am Kartentisch mit Skadi"
+    anteil: 25
+    ziel: "Vertrauen & Buchung – echte Legungen, Behind the Scenes, ehrliche Einordnung, Angebote, Lives"
+
 content_pillars:      # Mischung pro Tag bei 5 Pins
   - id: pdf
     label: "Rauhnächte-Journal"     # Fokus-Produkt / Blog-PDF

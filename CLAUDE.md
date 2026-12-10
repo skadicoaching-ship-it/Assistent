@@ -80,6 +80,11 @@ Bauen: `python3 -m assistant.build --kampagne <name>`.
 
 ## Videos (1 pro Tag)
 
+- Jedes Video gehört zu einer der 3 Säulen aus `brand.yaml → saeulen`
+  (Sternenzeit 40 %, Herz & Loslassen 35 %, Am Kartentisch 25 %). Über eine
+  Woche diese Mischung einhalten; im Plan als `"saeule": "<id>"` vermerken.
+  Hintergrund und Wochenplan: `strategie/tiktok-strategie.md`.
+
 - Formate: `pick_a_card` (3 Karten), `ritual_steps` (3–5 Schritte),
   `card_meaning` (3–4 Slides). Abwechseln, Trend-Format bevorzugen.
 - Hook ≤ 60 Zeichen, die ersten 2 Sekunden entscheiden.
